@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP Agência - Dashboard Animado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Dongle:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ice: #EAEAEA;
+            --teal: #57999B;
+            --dark: #1E1E1E;
+            --accent: #4a7d7f;
+            --light-teal: rgba(87, 153, 155, 0.1);
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0e27;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--teal);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(100px, -100px) scale(1.5);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(200px, 50px) scale(1);
+                opacity: 0.3;
+            }
+            75% {
+                transform: translate(50px, 100px) scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(87, 153, 155, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(87, 153, 155, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        .glow-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(87, 153, 155, 0.3), transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .glow-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 2s;
+        }
+
+        .glow-orb-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.2), transparent);
+            top: 40%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated Header */
+        .header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(87, 153, 155, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(87, 153, 155, 0.2);
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            box-shadow: 
+                0 0 60px rgba(87, 153, 155, 0.2),
+                inset 0 0 60px rgba(87, 153, 155, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: header-entrance 1s ease-out;
+        }
+
+        @keyframes header-entrance {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(87, 153, 155, 0.1),
+                transparent
+            );
+            animation: shimmer-rotate 4s linear infinite;
+        }
+
+        @keyframes shimmer-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            display: none;
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            animation: logo-entrance 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes logo-entrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateY(180deg) translateY(-100px);
+                filter: blur(20px);
+            }
+            60% {
+                transform: scale(1.1) rotateY(0deg) translateY(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .logo-container svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 40px rgba(87, 153, 155, 0.8))
+                    drop-shadow(0 0 80px rgba(139, 92, 246, 0.4));
+            animation: logo-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes logo-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 40px rgba(87, 153, 155, 0.8))
+                        drop-shadow(0 0 80px rgba(139, 92, 246, 0.4));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 60px rgba(87, 153, 155, 1))
+                        drop-shadow(0 0 100px rgba(139, 92, 246, 0.6))
+                        drop-shadow(0 0 120px rgba(236, 72, 153, 0.3));
+                transform: scale(1.02);
+            }
+        }
+
+        /* Animação individual dos paths do SVG */
+        .logo-container svg .cls-1 {
+            animation: teal-pulse 3s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .logo-container svg .cls-2 {
+            animation: white-pulse 3s ease-in-out infinite 0.5s;
+            transform-origin: center;
+        }
+
+        @keyframes teal-pulse {
+            0%, 100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 10px rgba(87, 153, 155, 0.6));
+            }
+            50% {
+                opacity: 0.85;
+                filter: drop-shadow(0 0 20px rgba(87, 153, 155, 1));
+            }
+        }
+
+        @keyframes white-pulse {
+            0%, 100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 5px rgba(234, 234, 234, 0.4));
+            }
+            50% {
+                opacity: 0.9;
+                filter: drop-shadow(0 0 15px rgba(234, 234, 234, 0.8));
+            }
+        }
+
+        /* Efeito de partículas ao redor do logo */
+        .logo-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .logo-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--teal);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particle-orbit 4s ease-in-out infinite;
+        }
+
+        @keyframes particle-orbit {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(2);
+            }
+        }
+
+        .logo-particle:nth-child(1) {
+            --tx: 150px;
+            --ty: -150px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 0s;
+        }
+
+        .logo-particle:nth-child(2) {
+            --tx: -150px;
+            --ty: -150px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 0.5s;
+        }
+
+        .logo-particle:nth-child(3) {
+            --tx: 150px;
+            --ty: 150px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 1s;
+        }
+
+        .logo-particle:nth-child(4) {
+            --tx: -150px;
+            --ty: 150px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 1.5s;
+        }
+
+        .logo-particle:nth-child(5) {
+            --tx: 0px;
+            --ty: -180px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 2s;
+        }
+
+        .logo-particle:nth-child(6) {
+            --tx: 180px;
+            --ty: 0px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 2.5s;
+        }
+
+        .logo-particle:nth-child(7) {
+            --tx: 0px;
+            --ty: 180px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 3s;
+        }
+
+        .logo-particle:nth-child(8) {
+            --tx: -180px;
+            --ty: 0px;
+            left: 50%;
+            top: 50%;
+            animation-delay: 3.5s;
+        }
+
+        /* Anel de energia ao redor do logo */
+        .logo-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            border: 2px solid rgba(87, 153, 155, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: ring-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes ring-pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+                border-color: rgba(87, 153, 155, 0.3);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                opacity: 0.6;
+                border-color: rgba(87, 153, 155, 0.6);
+            }
+        }
+
+        .logo-ring:nth-child(2) {
+            animation-delay: 1s;
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .logo-ring:nth-child(3) {
+            animation-delay: 2s;
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        @keyframes gradient-flow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+            margin-top: 1rem;
+            animation: text-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes text-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(87, 153, 155, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(87, 153, 155, 0.6); }
+        }
+
+        .subtitle-glitch {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 1rem;
+            position: relative;
+            animation: glitch 5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fade-in-up 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(87, 153, 155, 0.3);
+            color: var(--teal);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(87, 153, 155, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .tab:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tab:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 10px 30px rgba(87, 153, 155, 0.3),
+                0 0 40px rgba(87, 153, 155, 0.2);
+            border-color: var(--teal);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--teal), var(--accent));
+            color: white;
+            box-shadow: 
+                0 10px 40px rgba(87, 153, 155, 0.5),
+                0 0 60px rgba(87, 153, 155, 0.3);
+            animation: tab-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes tab-pulse {
+            0%, 100% { box-shadow: 0 10px 40px rgba(87, 153, 155, 0.5), 0 0 60px rgba(87, 153, 155, 0.3); }
+            50% { box-shadow: 0 10px 50px rgba(87, 153, 155, 0.7), 0 0 80px rgba(87, 153, 155, 0.5); }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: content-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes content-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(87, 153, 155, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 0 40px rgba(87, 153, 155, 0.05);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: card-entrance 0.6s ease-out both;
+        }
+
+        .metric-card:nth-child(1) { animation-delay: 0.1s; }
+        .metric-card:nth-child(2) { animation-delay: 0.2s; }
+        .metric-card:nth-child(3) { animation-delay: 0.3s; }
+        .metric-card:nth-child(4) { animation-delay: 0.4s; }
+        .metric-card:nth-child(5) { animation-delay: 0.5s; }
+        .metric-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes card-entrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--teal), var(--purple), var(--pink), var(--teal));
+            background-size: 400% 400%;
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+            animation: gradient-rotate 8s ease infinite;
+        }
+
+        @keyframes gradient-rotate {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .metric-card:hover::before {
+            opacity: 1;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 
+                0 20px 60px rgba(87, 153, 155, 0.4),
+                0 0 80px rgba(87, 153, 155, 0.2);
+        }
+
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .metric-card:hover::after {
+            left: 100%;
+        }
+
+        .metric-card h3 {
+            color: var(--teal);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-icon {
+            font-size: 1.5rem;
+            animation: icon-float 3s ease-in-out infinite;
+        }
+
+        @keyframes icon-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, white 0%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+            animation: number-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes number-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(87, 153, 155, 0.3)); }
+            50% { filter: drop-shadow(0 0 15px rgba(87, 153, 155, 0.6)); }
+        }
+
+        .metric-subtitle {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-trend {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            animation: trend-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes trend-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .trend-up {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .trend-down {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .trend-stable {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Progress Bars with Animation */
+        .progress-container {
+            margin: 2rem 0;
+            animation: fade-in-up 0.6s ease-out both;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(87, 153, 155, 0.2);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--teal), var(--purple), var(--teal));
+            background-size: 200% 100%;
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(87, 153, 155, 0.5);
+            animation: progress-shimmer 3s linear infinite;
+        }
+
+        @keyframes progress-shimmer {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer-slide 2s infinite;
+        }
+
+        @keyframes shimmer-slide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Strategy Cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(87, 153, 155, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: card-entrance 0.6s ease-out both;
+        }
+
+        .strategy-card:nth-child(1) { animation-delay: 0.1s; }
+        .strategy-card:nth-child(2) { animation-delay: 0.2s; }
+        .strategy-card:nth-child(3) { animation-delay: 0.3s; }
+        .strategy-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .strategy-card:hover {
+            transform: translateY(-10px) rotateZ(1deg);
+            box-shadow: 0 20px 60px rgba(87, 153, 155, 0.4);
+            border-color: var(--teal);
+        }
+
+        .strategy-card h3 {
+            color: var(--teal);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+        }
+
+        .strategy-card .icon {
+            font-size: 2.5rem;
+            animation: icon-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes icon-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .strategy-card ol {
+            margin-left: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.9;
+        }
+
+        .strategy-card li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 0.5rem;
+        }
+
+        .strategy-card li::before {
+            content: '→';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--teal);
+            font-weight: bold;
+            animation: arrow-slide 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrow-slide {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--teal), var(--purple), var(--pink), var(--teal));
+            background-size: 100% 200%;
+            transform: translateX(-50%);
+            animation: timeline-glow 5s linear infinite;
+            box-shadow: 0 0 20px var(--teal);
+        }
+
+        @keyframes timeline-glow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 200%; }
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+            animation: fade-in-up 0.6s ease-out both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(87, 153, 155, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 45%;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(87, 153, 155, 0.4);
+            border-color: var(--teal);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            top: 2.5rem;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 30px rgba(87, 153, 155, 0.6),
+                0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            animation: marker-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes marker-pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(87, 153, 155, 0.6), 0 5px 20px rgba(0, 0, 0, 0.3);
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 50px rgba(87, 153, 155, 1), 0 5px 30px rgba(0, 0, 0, 0.5);
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        .timeline-content h4 {
+            color: var(--teal);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .timeline-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(87, 153, 155, 0.2), rgba(139, 92, 246, 0.2));
+            color: var(--teal);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            border: 1px solid rgba(87, 153, 155, 0.3);
+            box-shadow: 0 0 20px rgba(87, 153, 155, 0.3);
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--teal), var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            text-align: center;
+            animation: fade-in-up 0.6s ease-out;
+            filter: drop-shadow(0 0 20px rgba(87, 153, 155, 0.3));
+        }
+
+        /* Final Projection Card */
+        .projection-card {
+            background: linear-gradient(135deg, rgba(87, 153, 155, 0.2), rgba(139, 92, 246, 0.1));
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 30px;
+            text-align: center;
+            margin-top: 4rem;
+            border: 2px solid rgba(87, 153, 155, 0.4);
+            box-shadow: 
+                0 20px 60px rgba(87, 153, 155, 0.4),
+                0 0 100px rgba(139, 92, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: card-entrance 0.8s ease-out;
+        }
+
+        .projection-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(87, 153, 155, 0.1),
+                transparent
+            );
+            animation: shimmer-rotate 6s linear infinite;
+        }
+
+        .projection-card h3 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, white, var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .projection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .projection-item {
+            animation: fade-in-up 0.6s ease-out both;
+        }
+
+        .projection-item:nth-child(1) { animation-delay: 0.2s; }
+        .projection-item:nth-child(2) { animation-delay: 0.4s; }
+        .projection-item:nth-child(3) { animation-delay: 0.6s; }
+        .projection-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .projection-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--teal), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: number-glow 3s ease-in-out infinite;
+        }
+
+        .projection-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        /* Mindmap Improvements */
+        .mindmap-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid rgba(87, 153, 155, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 3rem;
+            overflow-x: auto;
+            animation: card-entrance 0.8s ease-out;
+        }
+
+        .mindmap {
+            min-width: 1200px;
+            height: 800px;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .central-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            color: white;
+            padding: 3rem 4rem;
+            border-radius: 30px;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            box-shadow: 
+                0 0 60px rgba(87, 153, 155, 0.8),
+                0 20px 40px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            animation: central-pulse 3s ease-in-out infinite;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes central-pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 60px rgba(87, 153, 155, 0.8), 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.08);
+                box-shadow: 0 0 80px rgba(87, 153, 155, 1), 0 25px 50px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .branch-node {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(87, 153, 155, 0.4);
+            padding: 2rem;
+            border-radius: 20px;
+            min-width: 240px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: node-entrance 0.6s ease-out both;
+        }
+
+        .branch-node:nth-child(1) { animation-delay: 0.1s; }
+        .branch-node:nth-child(2) { animation-delay: 0.2s; }
+        .branch-node:nth-child(3) { animation-delay: 0.3s; }
+        .branch-node:nth-child(4) { animation-delay: 0.4s; }
+        .branch-node:nth-child(5) { animation-delay: 0.5s; }
+        .branch-node:nth-child(6) { animation-delay: 0.6s; }
+        .branch-node:nth-child(7) { animation-delay: 0.7s; }
+        .branch-node:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes node-entrance {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .branch-node:hover {
+            transform: scale(1.08) translateY(-10px);
+            box-shadow: 
+                0 20px 60px rgba(87, 153, 155, 0.5),
+                0 0 40px rgba(87, 153, 155, 0.3);
+            border-color: var(--teal);
+        }
+
+        .branch-node h4 {
+            color: var(--teal);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .branch-node ul {
+            list-style: none;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .branch-node li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .branch-node li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: bold;
+            animation: arrow-slide 1.5s ease-in-out infinite;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0e27;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fade-out 1s ease-out 2s forwards;
+        }
+
+        @keyframes fade-out {
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .loader {
+            width: 100px;
+            height: 100px;
+            border: 5px solid rgba(87, 153, 155, 0.2);
+            border-top: 5px solid var(--teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 2rem;
+            font-size: 1.5rem;
+            color: var(--teal);
+            font-weight: 700;
+            animation: text-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes text-pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 4rem; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .strategy-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 30px; }
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+            .timeline-marker { left: 30px; }
+            .mindmap { min-width: 800px; }
+            .projection-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--teal), var(--purple));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--purple), var(--teal));
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay">
+        <div class="loader"></div>
+        <div class="loading-text">Carregando Dashboard...</div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="grid-lines"></div>
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo-particles">
+                    <div class="logo-ring"></div>
+                    <div class="logo-ring"></div>
+                    <div class="logo-ring"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                    <div class="logo-particle"></div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+                    <defs>
+                        <style>.cls-1{fill:#57999b;}.cls-2{fill:#eaeaea;}</style>
+                    </defs>
+                    <title>UP Agência</title>
+                    <g id="Camada_1" data-name="Camada 1">
+                        <path class="cls-1" d="M369.63,693.23a1.49,1.49,0,0,1-1.16-.52,1.42,1.42,0,0,1-.37-1.21l1.46-11.15a1.93,1.93,0,0,1,.63-1.23,1.8,1.8,0,0,1,1.25-.47,1.86,1.86,0,0,1,1.94,1.28l2.36,6.81c.12.23.23.35.35.35s.28-.12.35-.35l2.36-6.81a1.83,1.83,0,0,1,1.91-1.28,1.85,1.85,0,0,1,1.3.47,2,2,0,0,1,.61,1.23l1.45,11.15a1.42,1.42,0,0,1-.36,1.21,1.58,1.58,0,0,1-2.22.12,1.57,1.57,0,0,1-.51-1l-.52-7.26c0-.28-.11-.41-.27-.41s-.28.11-.35.34l-2,5.66a1.75,1.75,0,0,1-1.73,1.29,1.65,1.65,0,0,1-1-.35,2.43,2.43,0,0,1-.74-.9l-2-5.63c-.07-.2-.18-.31-.34-.31s-.23.14-.28.42l-.56,7.15a1.38,1.38,0,0,1-.48,1A1.55,1.55,0,0,1,369.63,693.23Z"/>
+                        <path class="cls-1" d="M395.88,693.23a1.64,1.64,0,0,1-1.06-.42,1.32,1.32,0,0,1-.5-1.07,1.83,1.83,0,0,1,.1-.59l4.38-11.42a1.75,1.75,0,0,1,.79-.94,2.31,2.31,0,0,1,1.15-.31,2.44,2.44,0,0,1,1.2.31,1.75,1.75,0,0,1,.81.94l4.69,11.35a.58.58,0,0,1,.07.28v.28a1.41,1.41,0,0,1-.49,1.14,1.59,1.59,0,0,1-1.07.42,1.67,1.67,0,0,1-.82-.23,1.28,1.28,0,0,1-.57-.71l-1-2.71c0-.14-.11-.21-.28-.21h-4.68a.29.29,0,0,0-.31.21l-1,2.75a1.81,1.81,0,0,1-.62.69A1.49,1.49,0,0,1,395.88,693.23Zm4-6.59h2.05a.42.42,0,0,0,.33-.16.45.45,0,0,0,0-.4l-.9-2.46c-.14-.38-.32-.56-.53-.56s-.38.2-.52.59l-.86,2.47a.38.38,0,0,0,0,.36A.41.41,0,0,0,399.84,686.64Z"/>
+                        <path class="cls-1" d="M419.8,693.23a1.49,1.49,0,0,1-1.08-.43,1.37,1.37,0,0,1-.45-1v-10.7a2.21,2.21,0,0,1,.64-1.63,2.37,2.37,0,0,1,1.72-.63h3.48a4.71,4.71,0,0,1,3.41,1.25,4.17,4.17,0,0,1,1.31,3.13,4,4,0,0,1-.59,2.08,4.38,4.38,0,0,1-1.7,1.57,3.22,3.22,0,0,1,.88.66,3,3,0,0,1,.64,1l1.15,2.64a2,2,0,0,1,.17.69,1.28,1.28,0,0,1-.48,1,1.72,1.72,0,0,1-1.08.4,1.52,1.52,0,0,1-.75-.21,1.44,1.44,0,0,1-.57-.66l-1.32-3.16a2.52,2.52,0,0,0-.92-1.2,2.46,2.46,0,0,0-1.34-.36H422a.61.61,0,0,0-.69.69v3.41a1.37,1.37,0,0,1-.45,1A1.51,1.51,0,0,1,419.8,693.23Zm2.05-8.16H424a1.92,1.92,0,0,0,1.37-.48,1.84,1.84,0,0,0,0-2.52,2,2,0,0,0-1.37-.47h-2.12a.46.46,0,0,0-.52.52v2.43A.46.46,0,0,0,421.85,685.07Z"/>
+                        <path class="cls-1" d="M441.71,693.23a1.57,1.57,0,0,1-1.11-.42,1.37,1.37,0,0,1-.45-1.07v-11.6a1.39,1.39,0,0,1,.45-1.07,1.7,1.7,0,0,1,2.24,0,1.41,1.41,0,0,1,.43,1.07v3.06c0,.39.1.59.31.59a.55.55,0,0,0,.39-.25l4.06-4.33a1.66,1.66,0,0,1,1.18-.56,1.61,1.61,0,0,1,1.14.45,1.4,1.4,0,0,1,0,2.09l-4.13,4.13,4.61,5.27a1.15,1.15,0,0,1,.32.53,2.59,2.59,0,0,1,.07.55,1.48,1.48,0,0,1-.49,1.09,1.51,1.51,0,0,1-1.11.47,1.7,1.7,0,0,1-1.22-.55l-4.3-5.28-.28.28a1.87,1.87,0,0,0-.49.73,3.44,3.44,0,0,0-.1.86v2.47a1.39,1.39,0,0,1-.43,1.07A1.56,1.56,0,0,1,441.71,693.23Z"/>
+                        <path class="cls-1" d="M464.1,692.89a2.16,2.16,0,0,1-2.26-2.26V681a2.08,2.08,0,0,1,.6-1.58,2.15,2.15,0,0,1,1.56-.58h5.24c1,0,1.46.47,1.46,1.39a1.29,1.29,0,0,1-.42,1,1.43,1.43,0,0,1-1,.4h-3.58a.61.61,0,0,0-.69.7v1.39a.61.61,0,0,0,.69.69h3.06a1.5,1.5,0,0,1,1.08.38,1.39,1.39,0,0,1,.38,1,1.31,1.31,0,0,1-.44,1,1.42,1.42,0,0,1-1,.42h-3.06a.61.61,0,0,0-.69.69v1.53a.61.61,0,0,0,.69.69h3.93a1.46,1.46,0,0,1,1.06.39,1.39,1.39,0,0,1,.4,1,1.29,1.29,0,0,1-.42,1,1.45,1.45,0,0,1-1,.41Z"/>
+                        <path class="cls-1" d="M486.67,693.23a1.59,1.59,0,0,1-1.11-.4,1.33,1.33,0,0,1-.45-1.05v-9.07a.92.92,0,0,0-1-1h-1.7a1.39,1.39,0,0,1-1-.4,1.36,1.36,0,0,1-.4-1,1.39,1.39,0,0,1,.4-1,1.43,1.43,0,0,1,1-.4h8.57a1.47,1.47,0,0,1,1.06.4,1.39,1.39,0,0,1,.4,1,1.36,1.36,0,0,1-.4,1,1.42,1.42,0,0,1-1.06.4h-1.67a.92.92,0,0,0-1,1v9.07a1.35,1.35,0,0,1-.43,1.05A1.59,1.59,0,0,1,486.67,693.23Z"/>
+                        <path class="cls-1" d="M504.72,693.23a1.57,1.57,0,0,1-1.11-.42,1.33,1.33,0,0,1-.45-1V680.14a1.39,1.39,0,0,1,.45-1.07,1.57,1.57,0,0,1,1.11-.42,1.55,1.55,0,0,1,1.13.42,1.42,1.42,0,0,1,.44,1.07v11.64a1.36,1.36,0,0,1-.44,1.05A1.58,1.58,0,0,1,504.72,693.23Z"/>
+                        <path class="cls-1" d="M519.83,693.23a1.58,1.58,0,0,1-1.13-.4,1.36,1.36,0,0,1-.44-1.05V680.49a1.69,1.69,0,0,1,.56-1.37,1.91,1.91,0,0,1,1.25-.47,2.1,2.1,0,0,1,.94.23,1.9,1.9,0,0,1,.76.71l5,7.53a.45.45,0,0,0,.42.24c.23,0,.34-.13.34-.41l-.24-6.84a1.27,1.27,0,0,1,.42-1.08,1.72,1.72,0,0,1,1.14-.38A1.66,1.66,0,0,1,530,679a1.38,1.38,0,0,1,.44,1.08v11.25a1.69,1.69,0,0,1-.56,1.35,1.83,1.83,0,0,1-1.25.49,2,2,0,0,1-1.67-.94l-5-7.78a.45.45,0,0,0-.42-.24c-.25,0-.38.15-.38.45l.21,7.09a1.25,1.25,0,0,1-.42,1.05A1.64,1.64,0,0,1,519.83,693.23Z"/>
+                        <path class="cls-1" d="M548.85,693.23a7.23,7.23,0,0,1-6.35-3.61,7.9,7.9,0,0,1,0-7.55,7,7,0,0,1,2.66-2.62,7.57,7.57,0,0,1,3.85-1,9.12,9.12,0,0,1,2.76.38,6.83,6.83,0,0,1,2.27,1.21,1.44,1.44,0,0,1,.56,1.18,1.37,1.37,0,0,1-.42,1,1.34,1.34,0,0,1-1,.42,1.71,1.71,0,0,1-.87-.31,8.17,8.17,0,0,0-1.56-.79,5.07,5.07,0,0,0-1.71-.29,4.22,4.22,0,0,0-3.14,1.26,4.55,4.55,0,0,0-1.23,3.29,4.63,4.63,0,0,0,1.18,3.33,4,4,0,0,0,3,1.25,5.28,5.28,0,0,0,2.8-.68,2,2,0,0,0,1.09-1.75c0-.18-.08-.28-.24-.28h-2.33a1.5,1.5,0,0,1-1.06-.38,1.31,1.31,0,0,1-.4-1,1.28,1.28,0,0,1,.4-1,1.5,1.5,0,0,1,1.06-.38H554a1.79,1.79,0,0,1,1.35.43,2,2,0,0,1,.42,1.45,6,6,0,0,1-1.89,4.65A7.11,7.11,0,0,1,548.85,693.23Z"/>
+                        <path class="cls-1" d="M584.86,692.89a2.41,2.41,0,0,1-1.72-.61,2.13,2.13,0,0,1-.64-1.62V681a2.11,2.11,0,0,1,.58-1.58,2.19,2.19,0,0,1,1.57-.58h3.16a7.68,7.68,0,0,1,3.88.92,6.26,6.26,0,0,1,2.45,2.5,7.48,7.48,0,0,1,.85,3.6,7.69,7.69,0,0,1-.86,3.68,6.34,6.34,0,0,1-5.7,3.37Zm1.63-2.78h1.35a3.91,3.91,0,0,0,3-1.13,4.33,4.33,0,0,0,1-3.14,4.48,4.48,0,0,0-1.08-3.16,4,4,0,0,0-3-1.08h-1.32a.77.77,0,0,0-.87.87v6.77A.77.77,0,0,0,586.49,690.11Z"/>
+                        <path class="cls-1" d="M607.84,693.23a1.57,1.57,0,0,1-1.11-.42,1.33,1.33,0,0,1-.45-1V680.14a1.39,1.39,0,0,1,.45-1.07,1.7,1.7,0,0,1,2.24,0,1.41,1.41,0,0,1,.43,1.07v11.64a1.35,1.35,0,0,1-.43,1.05A1.59,1.59,0,0,1,607.84,693.23Z"/>
+                        <path class="cls-1" d="M628,693.23a7.23,7.23,0,0,1-6.35-3.61,7.9,7.9,0,0,1,0-7.55,7,7,0,0,1,2.66-2.62,7.57,7.57,0,0,1,3.85-1,9.12,9.12,0,0,1,2.76.38,6.83,6.83,0,0,1,2.27,1.21,1.44,1.44,0,0,1,.56,1.18,1.37,1.37,0,0,1-.42,1,1.34,1.34,0,0,1-1,.42,1.71,1.71,0,0,1-.87-.31,8.17,8.17,0,0,0-1.56-.79,5.12,5.12,0,0,0-1.71-.29,4.2,4.2,0,0,0-3.14,1.26,4.55,4.55,0,0,0-1.23,3.29,4.63,4.63,0,0,0,1.18,3.33,4,4,0,0,0,3,1.25,5.22,5.22,0,0,0,2.79-.68,2,2,0,0,0,1.1-1.75c0-.18-.08-.28-.24-.28h-2.33a1.5,1.5,0,0,1-1.06-.38,1.31,1.31,0,0,1-.4-1,1.28,1.28,0,0,1,.4-1,1.5,1.5,0,0,1,1.06-.38h3.82a1.79,1.79,0,0,1,1.35.43,2,2,0,0,1,.42,1.45A6,6,0,0,1,633,691.5,7.14,7.14,0,0,1,628,693.23Z"/>
+                        <path class="cls-1" d="M647.77,693.23a1.55,1.55,0,0,1-1.11-.42,1.31,1.31,0,0,1-.46-1V680.14a1.36,1.36,0,0,1,.46-1.07,1.55,1.55,0,0,1,1.11-.42,1.52,1.52,0,0,1,1.12.42,1.42,1.42,0,0,1,.44,1.07v11.64a1.36,1.36,0,0,1-.44,1.05A1.55,1.55,0,0,1,647.77,693.23Z"/>
+                        <path class="cls-1" d="M665.82,693.23a1.59,1.59,0,0,1-1.11-.4,1.33,1.33,0,0,1-.45-1.05v-9.07a.92.92,0,0,0-1-1h-1.7a1.39,1.39,0,0,1-1-.4,1.36,1.36,0,0,1-.4-1,1.39,1.39,0,0,1,.4-1,1.43,1.43,0,0,1,1-.4h8.57a1.47,1.47,0,0,1,1.06.4,1.43,1.43,0,0,1,.4,1,1.4,1.4,0,0,1-.4,1,1.42,1.42,0,0,1-1.06.4h-1.66a.92.92,0,0,0-1,1v9.07a1.36,1.36,0,0,1-.44,1.05A1.59,1.59,0,0,1,665.82,693.23Z"/>
+                        <path class="cls-1" d="M681.79,693.23a1.64,1.64,0,0,1-1.06-.42,1.32,1.32,0,0,1-.5-1.07,2.15,2.15,0,0,1,.1-.59l4.38-11.42a1.77,1.77,0,0,1,.8-.94,2.28,2.28,0,0,1,1.14-.31,2.44,2.44,0,0,1,1.2.31,1.76,1.76,0,0,1,.82.94l4.69,11.35a.71.71,0,0,1,.06.28v.28a1.44,1.44,0,0,1-.48,1.14,1.63,1.63,0,0,1-1.08.42A1.67,1.67,0,0,1,691,693a1.32,1.32,0,0,1-.57-.71l-1-2.71a.25.25,0,0,0-.28-.21H684.5a.3.3,0,0,0-.31.21l-1,2.75a1.84,1.84,0,0,1-.63.69A1.47,1.47,0,0,1,681.79,693.23Zm4-6.59h2a.41.41,0,0,0,.33-.16.42.42,0,0,0,0-.4l-.9-2.46c-.14-.38-.31-.56-.52-.56s-.38.2-.52.59l-.87,2.47a.38.38,0,0,0,0,.36A.41.41,0,0,0,685.75,686.64Z"/>
+                        <path class="cls-1" d="M706.44,692.89a2.14,2.14,0,0,1-2.25-2.26V680.14a1.39,1.39,0,0,1,.45-1.07,1.61,1.61,0,0,1,1.14-.42,1.49,1.49,0,0,1,1.09.42,1.42,1.42,0,0,1,.44,1.07V689a.92.92,0,0,0,1,1h3.09a1.43,1.43,0,1,1,0,2.85Z"/>
+                        <path class="cls-2" d="M372.94,666.82a6.23,6.23,0,0,1-4-1.58,5.07,5.07,0,0,1-1.92-4.1,6.94,6.94,0,0,1,.4-2.24L384,615.45a6.76,6.76,0,0,1,3-3.57,8.8,8.8,0,0,1,4.36-1.18,9.39,9.39,0,0,1,4.56,1.18,6.72,6.72,0,0,1,3.1,3.57l17.83,43.18a2.33,2.33,0,0,1,.26,1.06v1.06a5.45,5.45,0,0,1-1.84,4.36,6.19,6.19,0,0,1-4.1,1.58,6.26,6.26,0,0,1-3.1-.86,4.83,4.83,0,0,1-2.18-2.7l-3.83-10.31a.93.93,0,0,0-1.06-.79H383.24a1.12,1.12,0,0,0-1.18.79l-3.7,10.44A7,7,0,0,1,376,665.9,5.63,5.63,0,0,1,372.94,666.82ZM388,641.73h7.79a1.53,1.53,0,0,0,1.26-.59,1.64,1.64,0,0,0,.19-1.52l-3.43-9.38c-.53-1.41-1.19-2.11-2-2.11s-1.45.75-2,2.24l-3.3,9.38a1.5,1.5,0,0,0,.13,1.39A1.47,1.47,0,0,0,388,641.73Z"/>
+                        <path class="cls-2" d="M449,666.82a27.5,27.5,0,0,1-24.17-13.73,30,30,0,0,1-.06-28.73,26.86,26.86,0,0,1,10.1-10,29.05,29.05,0,0,1,14.66-3.69,35.4,35.4,0,0,1,10.5,1.45,26.25,26.25,0,0,1,8.65,4.62,5.5,5.5,0,0,1,2.11,4.35,5.42,5.42,0,0,1-1.42,3.8,5.25,5.25,0,0,1-4,1.76,6.31,6.31,0,0,1-3.3-1.19,30.88,30.88,0,0,0-5.95-3,18.45,18.45,0,0,0-6.47-1.13,16,16,0,0,0-11.95,4.82Q433,631,433,638.69q0,7.93,4.49,12.68A15.1,15.1,0,0,0,449,656.13a19.88,19.88,0,0,0,10.63-2.58c2.78-1.72,4.16-3.94,4.16-6.67,0-.7-.31-1.06-.92-1.06H454a5.58,5.58,0,0,1-4-1.45,5.06,5.06,0,0,1-1.52-3.83,4.92,4.92,0,0,1,1.52-3.7,5.62,5.62,0,0,1,4-1.45h14.53q3.56,0,5.15,1.65t1.58,5.48q0,11.1-7.2,17.7T449,666.82Z"/>
+                        <path class="cls-2" d="M493.12,665.5a8.14,8.14,0,0,1-8.58-8.58V620.2a8,8,0,0,1,2.24-6,8.15,8.15,0,0,1,5.94-2.18h19.94q5.55,0,5.55,5.28a5,5,0,0,1-1.58,3.76,5.49,5.49,0,0,1-4,1.52h-13.6a2.64,2.64,0,0,0-2.64,2.64v5.29a2.64,2.64,0,0,0,2.64,2.64h11.62a5.55,5.55,0,0,1,4.1,1.45,5.16,5.16,0,0,1,1.45,3.83,5,5,0,0,1-1.65,3.7,5.46,5.46,0,0,1-3.9,1.58H499.06a2.64,2.64,0,0,0-2.64,2.64v5.81a2.65,2.65,0,0,0,2.64,2.65H514a5.56,5.56,0,0,1,4,1.45,5.24,5.24,0,0,1,1.52,4A5,5,0,0,1,518,664a5.48,5.48,0,0,1-4,1.52Zm-5.28-62.33a4.45,4.45,0,0,1,.26-1.45,3.28,3.28,0,0,1,1.06-1.46l9.24-9a5.45,5.45,0,0,1,7.93,0l9.24,9a3.28,3.28,0,0,1,1.06,1.46,4.74,4.74,0,0,1,.26,1.45,3.37,3.37,0,0,1-1.12,2.51,3.67,3.67,0,0,1-2.58,1.05,5,5,0,0,1-2.64-.92l-8.19-6.08-8.18,6.08a4.6,4.6,0,0,1-2.65.92,3.65,3.65,0,0,1-2.57-1.05A3.33,3.33,0,0,1,487.84,603.17Z"/>
+                        <path class="cls-2" d="M534.72,666.82a6.05,6.05,0,0,1-4.29-1.52,5.16,5.16,0,0,1-1.65-4V618.36a6.44,6.44,0,0,1,2.11-5.22,7.16,7.16,0,0,1,4.75-1.78,7.94,7.94,0,0,1,3.57.85,7.48,7.48,0,0,1,2.9,2.71l19,28.66a1.7,1.7,0,0,0,1.59.92c.87,0,1.32-.52,1.32-1.58l-.93-26a4.71,4.71,0,0,1,1.59-4.09,6.48,6.48,0,0,1,4.35-1.45,6.29,6.29,0,0,1,4.3,1.45A5.16,5.16,0,0,1,575,616.9v42.79a6.48,6.48,0,0,1-2.12,5.15,7,7,0,0,1-4.75,1.85,7.6,7.6,0,0,1-3.43-.86,7.34,7.34,0,0,1-2.91-2.7l-18.88-29.59a1.74,1.74,0,0,0-1.59-.92c-1,0-1.45.57-1.45,1.72l.79,26.94a4.74,4.74,0,0,1-1.58,4A6.32,6.32,0,0,1,534.72,666.82Z"/>
+                        <path class="cls-2" d="M630.46,661.94a22.33,22.33,0,0,1-7.66,3.43,36.8,36.8,0,0,1-10,1.45,29.43,29.43,0,0,1-14.66-3.63,26.32,26.32,0,0,1-10.17-10.1,31.41,31.41,0,0,1-.07-29.45,24.68,24.68,0,0,1,10.1-9.58A32.27,32.27,0,0,1,613,610.7a40.18,40.18,0,0,1,7.2.66,26.29,26.29,0,0,1,6.67,2.11,5.11,5.11,0,0,1,3,4.75,5.9,5.9,0,0,1-1.51,3.9,5,5,0,0,1-4,1.78,7.25,7.25,0,0,1-2.25-.39A32.39,32.39,0,0,0,617,622a23.49,23.49,0,0,0-4.88-.6A15.37,15.37,0,0,0,600.68,626q-4.56,4.62-4.55,12.41,0,8.33,4.68,13.07a16.26,16.26,0,0,0,12.09,4.76,21.89,21.89,0,0,0,6.47-1.06,17.93,17.93,0,0,0,5.55-2.64,5.81,5.81,0,0,1,3.17-.92,4.7,4.7,0,0,1,3.63,1.51,5.41,5.41,0,0,1,1.38,3.77A6.27,6.27,0,0,1,630.46,661.94Z"/>
+                        <path class="cls-2" d="M648.29,666.82a6,6,0,0,1-4.23-1.58,5.19,5.19,0,0,1-1.71-4V617a5.33,5.33,0,0,1,1.71-4.09,6,6,0,0,1,4.23-1.58,5.92,5.92,0,0,1,4.29,1.58,5.42,5.42,0,0,1,1.65,4.09v44.25a5.2,5.2,0,0,1-1.65,4A6.05,6.05,0,0,1,648.29,666.82Z"/>
+                        <path class="cls-2" d="M668.76,666.82a6.27,6.27,0,0,1-4-1.58,5.06,5.06,0,0,1-1.91-4.1,7.19,7.19,0,0,1,.39-2.24l16.64-43.45a6.83,6.83,0,0,1,3-3.57,8.8,8.8,0,0,1,4.36-1.18,9.39,9.39,0,0,1,4.55,1.18,6.74,6.74,0,0,1,3.11,3.57l17.83,43.18a2.47,2.47,0,0,1,.26,1.06v1.06a5.45,5.45,0,0,1-1.85,4.36,6.17,6.17,0,0,1-4.09,1.58,6.27,6.27,0,0,1-3.11-.86,4.83,4.83,0,0,1-2.18-2.7l-3.83-10.31a.92.92,0,0,0-1.05-.79H679.06a1.13,1.13,0,0,0-1.19.79l-3.7,10.44a7,7,0,0,1-2.37,2.64A5.65,5.65,0,0,1,668.76,666.82Zm15-25.09h7.8a1.52,1.52,0,0,0,1.25-.59,1.64,1.64,0,0,0,.2-1.52l-3.44-9.38c-.52-1.41-1.18-2.11-2-2.11s-1.45.75-2,2.24l-3.3,9.38a1.52,1.52,0,0,0,.13,1.39A1.49,1.49,0,0,0,683.81,641.73Z"/>
+                        <path class="cls-1" d="M565,569.08a32.54,32.54,0,0,1-17.81-5.36,23.53,23.53,0,0,1-4.77-3.83l-1.6-1.73c-1.44-1.57-2.94-3.19-4.39-4.81-2.48-2.78-5-5.62-7.32-8.27l51.71-46.6c.38.41.75.83,1.13,1.25,3.46,3.83,7,7.8,10.41,11.84,7.82,9.41,10.09,19.86,6.93,31.95a20.19,20.19,0,0,1-3.07,6.59,39.61,39.61,0,0,1-5,5.94c-2,1.82-4,3.64-6,5.4l-.81.71a38.27,38.27,0,0,1-5.63,3.8,18.05,18.05,0,0,1-5.27,2.14A39,39,0,0,1,565,569.08Z"/>
+                        <path class="cls-2" d="M624.82,507.59a73,73,0,0,0-11.38-17c-1.8-2-3.61-4.07-5.42-6.11l-1.15-1.29a.11.11,0,0,1,0-.12l14.76-37.93a7,7,0,0,0-.74-6.58,7.09,7.09,0,0,0-5.85-3.12,7.19,7.19,0,0,0-1.83.24l-53.54,14a7.39,7.39,0,0,0-5.06,4.27,7.08,7.08,0,0,0,1.27,7.41l8.06,9.05a.12.12,0,0,1,0,.17L515,514.12,455,567.45l-3.58,3h0c-5.55,3.63-8.53,4.23-13.67,5.24a38.32,38.32,0,0,1-7.28.73,33.11,33.11,0,0,1-18.27-5.53,58.39,58.39,0,0,1-4.69-3.51l-.37-.29a41.87,41.87,0,0,1-4.84-4.56,39.35,39.35,0,0,1-6.09-9c-3.78-7.59-5-15.87-3.63-25.31.13-.88.41-2.28.62-3a38.38,38.38,0,0,1,9.35-16.06c1.93-2.06,4.06-4,6.07-5.8,9-8,18.14-16.18,27-24.05l9.26-8.24a3.58,3.58,0,0,0,.26-.29c.64-.57,1.29-1.13,1.94-1.69,1.72-1.48,3.49-3,5.14-4.68,2.18-2.22,4.49-4.3,7.06-6.6l11.54-10.28,31.29-26.78a2,2,0,0,0,.7-1.51V388.73a2,2,0,0,0-3.35-1.47L470,414.36c-.93.76-1.69,1.41-2.4,2l-24,21.44-23.45,20.92L406.5,470.89q-8.75,7.77-17.46,15.55c-.64.57-1.3,1.18-2.08,1.93a68.62,68.62,0,0,0-9,10.57A62.22,62.22,0,0,0,368,523.75a58.61,58.61,0,0,0,1.86,28.73,82.55,82.55,0,0,0,9.74,20.69,57.49,57.49,0,0,0,4.2,5.54,50,50,0,0,0,8.57,7.87,70.34,70.34,0,0,0,33.17,13.08,72.34,72.34,0,0,0,8.34.49A59.94,59.94,0,0,0,451,597.74a66.41,66.41,0,0,0,17-7.83l.13-.1a66.65,66.65,0,0,0,8-6q12-10.63,23.92-21.3l2.6-2.32a.11.11,0,0,1,.16,0q.59.57,1.23,1.29l3.16,3.53c3.6,4,7.32,8.18,10.92,12.31a61.34,61.34,0,0,0,8.9,8.34,65.93,65.93,0,0,0,41.16,14.21c2,0,4-.08,6-.24a47.42,47.42,0,0,0,18.29-5.14,62.93,62.93,0,0,0,10.25-6.58c5.34-4.27,11.48-9.47,16.51-15.74a50.62,50.62,0,0,0,8-13.4A60.07,60.07,0,0,0,631,539.4,66.5,66.5,0,0,0,624.82,507.59Zm-17.89,37.92a27.59,27.59,0,0,1-4.29,9.19,45.91,45.91,0,0,1-6,7.15c-2.3,2.12-4.65,4.18-7,6.24a46.42,46.42,0,0,1-7.07,4.82,24.66,24.66,0,0,1-7,2.84c-11.62,2.67-22.54,1.08-32.59-5.38a32.06,32.06,0,0,1-6.32-5.13c-2-2.2-4.06-4.39-6.06-6.62q-4.89-5.48-9.72-11c-.48-.53-.92-1.09-1.37-1.64s-.67-.78-1-1.18a1.46,1.46,0,0,1-.26-.55l62.72-56.52a1.44,1.44,0,0,1,.92.25,19.58,19.58,0,0,1,1.47,1.41c5.06,5.69,10.27,11.26,15.14,17.12C608,518,610.7,531.08,606.93,545.51Z"/>
+                    </g>
+                </svg>
+            </div>
+            <p>Dashboard Estratégico & Mapa Mental para Retorno Acelerado</p>
+            <div class="subtitle-glitch">[ MARKETING ORIENTADO A DADOS ]</div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('mercado')">📊 Dados de Mercado</div>
+            <div class="tab" onclick="switchTab('estrategia')">🎯 Estratégia de Entrada</div>
+            <div class="tab" onclick="switchTab('mindmap')">🧠 Mapa Mental</div>
+            <div class="tab" onclick="switchTab('timeline')">⏱️ Cronograma</div>
+        </div>
+
+        <!-- TAB 1: Dados de Mercado -->
+        <div id="mercado" class="tab-content active">
+            <h2 class="section-header">Oportunidade de Mercado Brasil 2024-2025</h2>
+            
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <h3><span class="metric-icon">💰</span> Investimento Pub. Digital</h3>
+                    <div class="metric-value">R$ 37,9bi</div>
+                    <div class="metric-subtitle">Mercado Brasil 2024</div>
+                    <span class="metric-trend trend-up">↑ 8% vs 2023</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">Crescimento de 60% desde 2020. Projeção 2025: R$ 37-42 bi.</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3><span class="metric-icon">👥</span> Usuários Internet Brasil</h3>
+                    <div class="metric-value">187,9mi</div>
+                    <div class="metric-subtitle">86,6% da população</div>
+                    <span class="metric-trend trend-up">↑ 6,1 mi novos usuários</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">Penetração mobile: 96,9% (210,3 mi conexões)</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3><span class="metric-icon">📈</span> Taxa Conversão Média</h3>
+                    <div class="metric-value">2,98%</div>
+                    <div class="metric-subtitle">Mediana sites brasileiros 2025</div>
+                    <span class="metric-trend trend-down">↓ 0,17 p.p. vs 2024</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">Google Ads: 3,5% | E-mail: 19,3%</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3><span class="metric-icon">🏢</span> PMEs Brasil</h3>
+                    <div class="metric-value">10mi+</div>
+                    <div class="metric-subtitle">Potenciais clientes</div>
+                    <span class="metric-trend trend-stable">📈 Maioria sem marketing</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">Grande vácuo entre agências e freelancers.</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3><span class="metric-icon">💬</span> WhatsApp Brasil</h3>
+                    <div class="metric-value">147mi</div>
+                    <div class="metric-subtitle">Usuários ativos</div>
+                    <span class="metric-trend trend-up">↑ Canal prioritário vendas</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">Principal canal de comunicação.</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3><span class="metric-icon">🛒</span> E-commerce Brasil</h3>
+                    <div class="metric-value">R$ 254,4bi</div>
+                    <div class="metric-subtitle">Faturamento 2023</div>
+                    <span class="metric-trend trend-up">↑ 11,5% participação</span>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6);">108 mi compradores ativos online.</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); backdrop-filter: blur(20px); padding: 3rem; border-radius: 25px; margin-top: 3rem; border: 1px solid rgba(87,153,155,0.3);">
+                <h3 style="color: var(--teal); margin-bottom: 2rem; font-size: 1.8rem; text-align: center;">Setores com Maior Investimento Digital (% do orçamento total)</h3>
+                
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Eletrônicos e Informática</strong></span>
+                        <span><strong>76%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 76%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Vestuário</strong></span>
+                        <span><strong>71%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 71%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Educação</strong></span>
+                        <span><strong>62%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 62%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Viagem e Turismo</strong></span>
+                        <span><strong>57%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 57%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Pet / Agropecuária</strong></span>
+                        <span><strong>55-58%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 56%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span><strong>Comércio / Serviços</strong></span>
+                        <span><strong>50%</strong></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Estratégia -->
+        <div id="estrategia" class="tab-content">
+            <h2 class="section-header">Estratégia de Entrada para Retorno Rápido</h2>
+
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h3><span class="icon">🎯</span> Pacote Inicial</h3>
+                    <p style="margin-bottom: 1rem; color: rgba(255,255,255,0.7);"><strong>Investimento:</strong> R$ 1.500-2.500/cliente/mês</p>
+                    <ol>
+                        <li><strong>Website básico:</strong> Landing page + SEO</li>
+                        <li><strong>Redes Sociais:</strong> 1-2 posts/dia</li>
+                        <li><strong>WhatsApp:</strong> Automação básica</li>
+                        <li><strong>Gestão Tráfego:</strong> Meta Ads</li>
+                    </ol>
+                    <p style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(87,153,155,0.15); border-radius: 15px; font-size: 0.95rem; border: 1px solid rgba(87,153,155,0.3);">
+                        <strong>Faturamento inicial:</strong> R$ 4.500-7.500/mês (3 clientes)
+                    </p>
+                </div>
+
+                <div class="strategy-card">
+                    <h3><span class="icon">⚡</span> Prioridades Semana 1-4</h3>
+                    <ol>
+                        <li><strong>Prospecção:</strong> Empresas recém-abertas</li>
+                        <li><strong>Networking:</strong> Eventos locais</li>
+                        <li><strong>Presença Digital:</strong> Instagram + LinkedIn</li>
+                        <li><strong>Proposta:</strong> Deck padronizado</li>
+                        <li><strong>Automação:</strong> IA + Templates</li>
+                    </ol>
+                </div>
+
+                <div class="strategy-card">
+                    <h3><span class="icon">💰</span> Precificação</h3>
+                    <ol>
+                        <li><strong>Starter:</strong> R$ 2.000/mês</li>
+                        <li><strong>Growth:</strong> R$ 3.500/mês</li>
+                        <li><strong>Projetos:</strong> R$ 5k-15k</li>
+                        <li><strong>Fee Tráfego:</strong> 20-30%</li>
+                    </ol>
+                    <p style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(34,197,94,0.15); border-radius: 15px; font-size: 0.95rem; border: 1px solid rgba(34,197,94,0.3);">
+                        <strong>Meta 3 meses:</strong> 5 clientes = R$ 10k-17.5k/mês
+                    </p>
+                </div>
+
+                <div class="strategy-card">
+                    <h3><span class="icon">🔥</span> Nichos Alto Potencial</h3>
+                    <ol>
+                        <li><strong>Educação:</strong> 8,4% conversão</li>
+                        <li><strong>Vestuário:</strong> 71% digital</li>
+                        <li><strong>Pet/Agro:</strong> 55-58% digital</li>
+                        <li><strong>Serviços locais:</strong> Estéticas</li>
+                        <li><strong>E-commerce:</strong> R$ 254bi</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Mapa Mental -->
+        <div id="mindmap" class="tab-content">
+            <h2 class="section-header">Mapa Mental Estratégico UP Agência</h2>
+            
+            <div class="mindmap-container">
+                <div class="mindmap">
+                    <div class="central-node">
+                        UP AGÊNCIA<br>
+                        <span style="font-size: 0.5em; font-weight: 400;">Marketing Orientado a Dados</span>
+                    </div>
+
+                    <div class="branch-node" style="top: 5%; left: 5%;">
+                        <h4>🎯 Aquisição</h4>
+                        <ul>
+                            <li>Junta Comercial</li>
+                            <li>Networking</li>
+                            <li>Indicações</li>
+                            <li>LinkedIn ativo</li>
+                            <li>WhatsApp</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="top: 5%; right: 5%;">
+                        <h4>💼 Pacotes</h4>
+                        <ul>
+                            <li>Starter: R$ 2k</li>
+                            <li>Growth: R$ 3.5k</li>
+                            <li>Projetos: R$ 5-15k</li>
+                            <li>Fee: 20-30%</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="bottom: 5%; left: 5%;">
+                        <h4>⚙️ Execução</h4>
+                        <ul>
+                            <li>IA: Copy/Design</li>
+                            <li>Canva: Artes</li>
+                            <li>Meta Business</li>
+                            <li>WhatsApp Auto</li>
+                            <li>15-20h/cliente</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="bottom: 5%; right: 5%;">
+                        <h4>📦 Entregáveis</h4>
+                        <ul>
+                            <li>Landing page</li>
+                            <li>Redes sociais</li>
+                            <li>WhatsApp</li>
+                            <li>Meta Ads</li>
+                            <li>Relatórios</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="top: 35%; left: -2%;">
+                        <h4>🔥 Nichos</h4>
+                        <ul>
+                            <li>Educação 8.4%</li>
+                            <li>E-com R$254bi</li>
+                            <li>Pet 55-58%</li>
+                            <li>Vestuário 71%</li>
+                            <li>Serviços</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="top: 35%; right: -2%;">
+                        <h4>📈 Escala</h4>
+                        <ul>
+                            <li>10-15 clientes</li>
+                            <li>Freelancers</li>
+                            <li>Produtos digitais</li>
+                            <li>Parcerias</li>
+                            <li>R$ 80-150k/mês</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="bottom: 35%; left: 12%;">
+                        <h4>📊 Métricas</h4>
+                        <ul>
+                            <li>CAC < R$ 500</li>
+                            <li>LTV > R$ 18k</li>
+                            <li>Churn < 15%</li>
+                            <li>Margem > 60%</li>
+                            <li>NPS > 50</li>
+                        </ul>
+                    </div>
+
+                    <div class="branch-node" style="bottom: 35%; right: 12%;">
+                        <h4>⭐ Diferencial</h4>
+                        <ul>
+                            <li>Data-driven</li>
+                            <li>Transparência</li>
+                            <li>Velocidade</li>
+                            <li>Custo-benefício</li>
+                            <li>Foco ROI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Timeline -->
+        <div id="timeline" class="tab-content">
+            <h2 class="section-header">Cronograma de Execução: Primeiros 90 Dias</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Semanas 1-2: Fundação</h4>
+                        <p>
+                            <strong>Objetivos:</strong> Estrutura básica pronta<br><br>
+                            • Identidade visual finalizada<br>
+                            • Portfólio online<br>
+                            • Instagram + LinkedIn ativos<br>
+                            • Template proposta comercial<br>
+                            • Ferramentas configuradas<br>
+                            • Lista 50 empresas
+                        </p>
+                        <span class="timeline-badge">R$ 500-800</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Semanas 3-4: Prospecção</h4>
+                        <p>
+                            <strong>Meta:</strong> Primeiro cliente<br><br>
+                            • 20 contatos/dia<br>
+                            • 5 reuniões/semana<br>
+                            • 3 posts educativos/semana<br>
+                            • 2 eventos presenciais<br>
+                            • Parcerias contadores
+                        </p>
+                        <span class="timeline-badge">1 cliente = R$ 2k/mês</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Semanas 5-8: Tração</h4>
+                        <p>
+                            <strong>Meta:</strong> 3 clientes ativos<br><br>
+                            • Executar pacote cliente 1<br>
+                            • Prospecção 15 contatos/dia<br>
+                            • Fechar clientes 2 e 3<br>
+                            • Documentar processos<br>
+                            • Primeiros resultados
+                        </p>
+                        <span class="timeline-badge">3 clientes = R$ 6k/mês</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Semanas 9-12: Consolidação</h4>
+                        <p>
+                            <strong>Meta:</strong> 5 clientes, cases<br><br>
+                            • Fechar clientes 4 e 5<br>
+                            • Relatórios performance<br>
+                            • Case documentado<br>
+                            • Avaliar freelancer<br>
+                            • Pitch R$ 5k+
+                        </p>
+                        <span class="timeline-badge">5 clientes = R$ 10-12.5k/mês</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Mês 4-6: Escala</h4>
+                        <p>
+                            <strong>Meta:</strong> 8-10 clientes<br><br>
+                            • Foco retenção + upsell<br>
+                            • Primeiro freelancer<br>
+                            • Produto digital<br>
+                            • Ticket R$ 3-5k<br>
+                            • Dashboard + CRM
+                        </p>
+                        <span class="timeline-badge">8-10 clientes = R$ 24-50k/mês</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Mês 7-12: Maturidade</h4>
+                        <p>
+                            <strong>Meta:</strong> 10-15 clientes<br><br>
+                            • Múltiplos cases sucesso<br>
+                            • 2-3 freelancers fixos<br>
+                            • Produtos digitais<br>
+                            • White-label<br>
+                            • Ticket R$ 5-10k
+                        </p>
+                        <span class="timeline-badge">10-15 clientes = R$ 50-150k/mês</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="projection-card">
+                <h3>Projeção 18-24 Meses</h3>
+                <div class="projection-grid">
+                    <div class="projection-item">
+                        <div class="projection-number">20-25</div>
+                        <div class="projection-label">Clientes Ativos</div>
+                    </div>
+                    <div class="projection-item">
+                        <div class="projection-number">R$ 200-300k</div>
+                        <div class="projection-label">Faturamento/Mês</div>
+                    </div>
+                    <div class="projection-item">
+                        <div class="projection-number">5-8</div>
+                        <div class="projection-label">Equipe</div>
+                    </div>
+                    <div class="projection-item">
+                        <div class="projection-number">60-70%</div>
+                        <div class="projection-label">Margem Líquida</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate particles
+        const bg = document.querySelector('.animated-bg');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            bg.appendChild(particle);
+        }
+
+        function switchTab(tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'mercado') {
+                setTimeout(() => {
+                    const progressFills = document.querySelectorAll('.progress-fill');
+                    progressFills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0';
+                        setTimeout(() => fill.style.width = width, 100);
+                    });
+                }, 100);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const progressFills = document.querySelectorAll('.progress-fill');
+                progressFills.forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0';
+                    setTimeout(() => fill.style.width = width, 500);
+                });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
